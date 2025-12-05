@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vmeet - Premium Dating App</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Color Palette */
+            --primary-pink: #FF3D77;
+            --primary-purple: #8A2BE2;
+            --secondary-teal: #00D4AA;
+            --bg-dark: #0A0A1A;
+            --bg-card: #1A1A2E;
+            --bg-surface: #25253D;
+            --text-primary: #FFFFFF;
+            --text-secondary: #B0B0CC;
+            --text-disabled: #5A5A6E;
+            --premium-gold: #FFD166;
+            --success-green: #00D4AA;
+            --error-red: #FF375F;
+            --online-green: #76FF03;
+            
+            /* Gradients */
+            --gradient-primary: linear-gradient(135deg, var(--primary-pink), var(--primary-purple));
+            --gradient-gold: linear-gradient(135deg, #FFD166, #FF9E00);
+            --gradient-teal: linear-gradient(135deg, #00D4AA, #009688);
+            
+            /* Shadows */
+            --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.3);
+            --shadow-md: 0 5px 15px rgba(0, 0, 0, 0.2);
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.15);
+            
+            /* Border Radius */
+            --radius-lg: 20px;
+            --radius-md: 12px;
+            --radius-sm: 8px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .app-container {
+            max-width: 375px;
+            min-height: 812px;
+            margin: 20px auto;
+            background: var(--bg-dark);
+            border-radius: 40px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .screen {
+            display: none;
+            padding: 20px;
+            height: 100%;
+            flex-direction: column;
+        }
+
+        .screen.active {
+            display: flex;
+        }
+
+        /* Header Styles */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+            margin-bottom: 20px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .logo i {
+            margin-right: 8px;
+        }
+
+        /* Button Styles */
+        .btn {
+            padding: 14px 24px;
+            border-radius: var(--radius-md);
+            border: none;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: var(--gradient-primary);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: var(--bg-surface);
+            color: var(--text-primary);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary-pink);
+            color: var(--primary-pink);
+        }
+
+        .btn-sm {
+            padding: 8px 16px;
+            font-size: 14px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* Card Styles */
+        .card {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            margin-bottom: 16px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .profile-card {
+            position: relative;
+            overflow: hidden;
+            min-height: 400px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .profile-image {
+            width: 100%;
+            height: 300px;
+            border-radius: var(--radius-md);
+            object-fit: cover;
+            margin-bottom: 16px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-right: 8px;
+            margin-bottom: 8px;
+        }
+
+        .badge-verified {
+            background: var(--gradient-teal);
+            color: white;
+        }
+
+        .badge-premium {
+            background: var(--gradient-gold);
+            color: #000;
+        }
+
+        .badge-ai {
+            background: rgba(0, 212, 170, 0.2);
+            color: var(--secondary-teal);
+            border: 1px solid var(--secondary-teal);
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            margin: 20px 0;
+        }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: var(--bg-surface);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--gradient-primary);
+            border-radius: 4px;
+            transition: width 0.3s ease;
+        }
+
+        /* Match Score Widget */
+        .match-widget {
+            width: 120px;
+            height: 120px;
+            position: relative;
+            margin: 0 auto;
+        }
+
+        .match-circle {
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+
+        .match-circle svg {
+            width: 100%;
+            height: 100%;
+            transform: rotate(-90deg);
+        }
+
+        .match-score {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 24px;
+            font-weight: 700;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Navigation */
+        .nav-tabs {
+            display: flex;
+            justify-content: space-around;
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            padding: 12px;
+            margin-top: auto;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 12px;
+            transition: all 0.3s ease;
+            padding: 8px 12px;
+            border-radius: var(--radius-md);
+        }
+
+        .nav-item.active {
+            color: var(--primary-pink);
+            background: rgba(255, 61, 119, 0.1);
+        }
+
+        .nav-item i {
+            font-size: 20px;
+            margin-bottom: 4px;
+        }
+
+        /* Swipe Buttons */
+        .swipe-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .swipe-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+        }
+
+        .swipe-dislike {
+            background: var(--bg-surface);
+            color: var(--text-secondary);
+        }
+
+        .swipe-like {
+            background: var(--gradient-primary);
+            color: white;
+        }
+
+        .swipe-superlike {
+            background: var(--secondary-teal);
+            color: white;
+        }
+
+        /* Video Call Interface */
+        .video-container {
+            position: relative;
+            height: 400px;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+
+        .video-main {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .video-pip {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            width: 120px;
+            height: 160px;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            border: 3px solid var(--primary-pink);
+        }
+
+        .video-controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .video-control-btn {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: var(--bg-surface);
+            border: none;
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .video-control-btn.active {
+            background: var(--gradient-primary);
+        }
+
+        .video-control-btn.end-call {
+            background: var(--error-red);
+        }
+
+        /* Subscription Cards */
+        .plan-card {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            margin-bottom: 16px;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .plan-card.recommended {
+            border-color: var(--primary-pink);
+            position: relative;
+        }
+
+        .plan-card.recommended::before {
+            content: "MOST POPULAR";
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--gradient-primary);
+            color: white;
+            padding: 4px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .plan-features {
+            list-style: none;
+            margin: 16px 0;
+        }
+
+        .plan-features li {
+            padding: 8px 0;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .plan-features li i {
+            color: var(--success-green);
+        }
+
+        /* AI Insights */
+        .insight-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 16px;
+            padding: 16px;
+            background: rgba(255, 61, 119, 0.05);
+            border-radius: var(--radius-md);
+            border-left: 4px solid var(--primary-pink);
+        }
+
+        .insight-icon {
+            font-size: 20px;
+            margin-right: 12px;
+            color: var(--primary-pink);
+        }
+
+        /* Security Badge */
+        .security-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: rgba(0, 212, 170, 0.1);
+            border-radius: var(--radius-md);
+            color: var(--secondary-teal);
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .empty-state i {
+            font-size: 60px;
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+
+        /* Animation Classes */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .animate-fadein {
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        .animate-pulse {
+            animation: pulse 2s infinite;
+        }
+
+        /* Utility Classes */
+        .text-center { text-align: center; }
+        .mt-1 { margin-top: 8px; }
+        .mt-2 { margin-top: 16px; }
+        .mt-3 { margin-top: 24px; }
+        .mb-1 { margin-bottom: 8px; }
+        .mb-2 { margin-bottom: 16px; }
+        .mb-3 { margin-bottom: 24px; }
+        .text-gradient { 
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .text-teal { color: var(--secondary-teal); }
+        .text-gold { color: var(--premium-gold); }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Screen 1: Onboarding -->
+        <div class="screen active" id="screen-onboarding">
+            <div class="header">
+                <div class="logo"><i class="fas fa-heart"></i>Vmeet</div>
+            </div>
+            
+            <div class="card animate-fadein" style="background: var(--gradient-primary);">
+                <h2 style="font-size: 32px; margin-bottom: 16px;">Welcome to Vmeet</h2>
+                <p style="opacity: 0.9;">Where AI-powered connections create meaningful relationships</p>
+            </div>
+
+            <div class="card mt-2 animate-fadein" style="animation-delay: 0.2s;">
+                <div style="display: flex; align-items: center; margin-bottom: 20px;">
+                    <div style="background: var(--gradient-primary); width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 12px;">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <div>
+                        <h3>Smart AI Matching</h3>
+                        <p style="color: var(--text-secondary); font-size: 14px;">Deep personality analysis & compatibility scoring</p>
+                    </div>
+                </div>
+
+                <div style="display: flex; align-items: center; margin-bottom: 20px;">
+                    <div style="background: var(--gradient-teal); width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 12px;">
+                        <i class="fas fa-video"></i>
+                    </div>
+                    <div>
+                        <h3>HD Video Dating</h3>
+                        <p style="color: var(--text-secondary); font-size: 14px;">Premium video calls with AR effects</p>
+                    </div>
+                </div>
+
+                <div style="display: flex; align-items: center; margin-bottom: 20px;">
+                    <div style="background: var(--gradient-gold); width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 12px;">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <div>
+                        <h3>Military-Grade Security</h3>
+                        <p style="color: var(--text-secondary); font-size: 14px;">End-to-end encryption & multi-layer verification</p>
+                    </div>
+                </div>
+            </div>
+
+            <div style="margin-top: auto;">
+                <button class="btn btn-secondary mb-2" style="width: 100%;">
+                    <i class="fab fa-google"></i> Continue with Google
+                </button>
+                <button class="btn btn-primary mb-3" style="width: 100%;" onclick="navigateTo('screen-ai-setup')">
+                    Continue with Email
+                </button>
+                <p style="text-align: center; color: var(--text-secondary); font-size: 14px;">
+                    By continuing, you agree to our Terms & Privacy Policy
+                </p>
+            </div>
+        </div>
+
+        <!-- Screen 2: AI Personality Setup -->
+        <div class="screen" id="screen-ai-setup">
+            <div class="header">
+                <button class="btn btn-sm btn-secondary" onclick="navigateTo('screen-onboarding')">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <div class="progress-container">
+                    <div class="progress-label">
+                        <span>Profile Setup</span>
+                        <span>1/3</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 33%;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <h2 class="mb-2">🎯 AI Personality Match</h2>
+            
+            <div class="card mb-2">
+                <h3 class="mb-2">What energizes you most?</h3>
+                <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+                    <button class="btn btn-sm btn-secondary">Deep Conversations</button>
+                    <button class="btn btn-sm btn-primary">Adventure & Travel</button>
+                    <button class="btn btn-sm btn-secondary">Creative Pursuits</button>
+                    <button class="btn btn-sm btn-secondary">Intellectual Debates</button>
+                    <button class="btn btn-sm btn-secondary">Music & Arts</button>
+                    <button class="btn btn-sm btn-secondary">Sports & Fitness</button>
+                </div>
+            </div>
+
+            <div class="card mb-2">
+                <h3 class="mb-2">Relationship Goals</h3>
+                <div style="display: flex; gap: 10px; margin-bottom: 16px;">
+                    <button class="btn btn-sm btn-primary" style="flex: 1;">Long-term</button>
+                    <button class="btn btn-sm btn-secondary" style="flex: 1;">Casual</button>
+                    <button class="btn btn-sm btn-secondary" style="flex: 1;">Exploring</button>
+                </div>
+                
+                <div class="progress-container">
+                    <div class="progress-label">
+                        <span>Intensity Preference</span>
+                        <span>Medium</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 60%;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3 class="mb-2">AI Personality Visualization</h3>
+                <div style="text-align: center; padding: 20px;">
+                    <div class="match-widget">
+                        <div class="match-circle">
+                            <svg viewBox="0 0 100 100">
+                                <circle cx="50" cy="50" r="45" fill="none" stroke="var(--bg-surface)" stroke-width="8"/>
+                                <circle cx="50" cy="50" r="45" fill="none" stroke="url(#gradient)" stroke-width="8" stroke-dasharray="283" stroke-dashoffset="70" stroke-linecap="round"/>
+                                <defs>
+                                    <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="var(--primary-pink)"/>
+                                        <stop offset="100%" stop-color="var(--primary-purple)"/>
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                            <div class="match-score">75%</div>
+                        </div>
+                    </div>
+                    <p class="mt-2" style="color: var(--text-secondary);">Your personality analysis is ready</p>
+                </div>
+            </div>
+
+            <button class="btn btn-primary mt-3" style="width: 100%;" onclick="navigateTo('screen-discovery')">
+                Continue to Discovery <i class="fas fa-arrow-right"></i>
+            </button>
+        </div>
+
+        <!-- Screen 3: Discovery/Home -->
+        <div class="screen" id="screen-discovery">
+            <div class="header">
+                <div class="logo"><i class="fas fa-heart"></i>Vmeet</div>
+                <div style="display: flex; gap: 10px;">
+                    <button class="btn btn-sm btn-secondary">
+                        <i class="fas fa-search"></i>
+                    </button>
+                    <button class="btn btn-sm btn-primary">
+                        <i class="fas fa-bolt"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="profile-card">
+                <div style="position: absolute; top: 20px; right: 20px; z-index: 2;">
+                    <span class="badge badge-ai"><i class="fas fa-robot"></i> AI Certified</span>
+                </div>
+                
+                <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=687&q=80" 
+                     class="profile-image" alt="Profile">
+                
+                <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                    <div>
+                        <h2>Sarah, 27 <span class="badge badge-verified"><i class="fas fa-check"></i> Verified</span></h2>
+                        <p style="color: var(--text-secondary); margin-bottom: 8px;">
+                            <i class="fas fa-graduation-cap"></i> UX Designer at Google
+                        </p>
+                        <p style="color: var(--text-secondary); margin-bottom: 12px;">
+                            <i class="fas fa-music"></i> Jazz • Photography • Travel
+                        </p>
+                    </div>
+                    <div class="match-widget" style="width: 80px; height: 80px;">
+                        <div class="match-circle">
+                            <svg viewBox="0 0 100 100">
+                                <circle cx="50" cy="50" r="45" fill="none" stroke="var(--bg-surface)" stroke-width="8"/>
+                                <circle cx="50" cy="50" r="45" fill="none" stroke="url(#gradient2)" stroke-width="8" stroke-dasharray="283" stroke-dashoffset="28" stroke-linecap="round"/>
+                            </svg>
+                            <div class="match-score">92%</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="margin-top: 16px; display: flex; gap: 10px;">
+                    <span class="badge"><i class="fas fa-map-marker-alt"></i> 3 miles away</span>
+                    <span class="badge"><i class="fas fa-circle" style="color: var(--online-green); font-size: 8px;"></i> Online now</span>
+                </div>
+
+                <div class="swipe-buttons">
+                    <button class="swipe-btn swipe-dislike">
+                        <i class="fas fa-times"></i>
+                    </button>
+                    <button class="swipe-btn" style="background: var(--secondary-teal); color: white;">
+                        <i class="fas fa-star"></i>
+                    </button>
+                    <button class="swipe-btn swipe-like">
+                        <i class="fas fa-heart"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="nav-tabs">
+                <a href="#" class="nav-item active" onclick="navigateTo('screen-discovery')">
+                    <i class="fas fa-fire"></i>
+                    <span>Discovery</span>
+                </a>
+                <a href="#" class="nav-item" onclick="navigateTo('screen-ai-match')">
+                    <i class="fas fa-robot"></i>
+                    <span>AI Match</span>
+                </a>
+                <a href="#" class="nav-item" onclick="navigateTo('screen-video')">
+                    <i class="fas fa-video"></i>
+                    <span>Live</span>
+                </a>
+                <a href="#" class="nav-item" onclick="navigateTo('screen-premium')">
+                    <i class="fas fa-crown"></i>
+                    <span>Premium</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Screen 4: AI Match Insights -->
+        <div class="screen" id="screen-ai-match">
+            <div class="header">
+                <button class="btn btn-sm btn-secondary" onclick="navigateTo('screen-discovery')">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h2>🔮 AI Match Analysis</h2>
+                <div class="security-badge">
+                    <i class="fas fa-lock"></i> Secure
+                </div>
+            </div>
+
+            <div class="card text-center">
+                <h3 class="text-gradient">Compatibility Score</h3>
+                <div class="match-widget" style="width: 150px; height: 150px; margin: 20px auto;">
+                    <div class="match-circle">
+                        <svg viewBox="0 0 100 100">
+                            <circle cx="50" cy="50" r="45" fill="none" stroke="var(--bg-surface)" stroke-width="8"/>
+                            <circle cx="50" cy="50" r="45" fill="none" stroke="url(#gradient3)" stroke-width="8" stroke-dasharray="283" stroke-dashoffset="23" stroke-linecap="round"/>
+                        </svg>
+                        <div class="match-score" style="font-size: 32px;">92%</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3 class="mb-2"><i class="fas fa-brain text-teal"></i> Personality Synergy</h3>
+                <div class="insight-item">
+                    <div class="insight-icon"><i class="fas fa-comments"></i></div>
+                    <div>
+                        <strong>Deep Connection Seekers</strong>
+                        <p style="color: var(--text-secondary); margin-top: 4px;">Both value meaningful conversations over small talk</p>
+                    </div>
+                </div>
+                <div class="insight-item">
+                    <div class="insight-icon"><i class="fas fa-bolt"></i></div>
+                    <div>
+                        <strong>Complementary Energies</strong>
+                        <p style="color: var(--text-secondary); margin-top: 4px;">Your calm demeanor balances their adventurous spirit</p>
+                    </div>
+                </div>
+                <div class="insight-item">
+                    <div class="insight-icon"><i class="fas fa-palette"></i></div>
+                    <div>
+                        <strong>Creative Alignment</strong>
+                        <p style="color: var(--text-secondary); margin-top: 4px;">Shared passion for arts and creative expression</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3 class="mb-2"><i class="fas fa-calendar-alt text-teal"></i> AI Suggested First Date</h3>
+                <div style="display: flex; align-items: center; background: rgba(0, 212, 170, 0.1); padding: 16px; border-radius: var(--radius-md);">
+                    <div style="margin-right: 16px; font-size: 32px; color: var(--secondary-teal);">
+                        <i class="fas fa-map-marked-alt"></i>
+                    </div>
+                    <div>
+                        <strong>Art Gallery → Coffee Shop</strong>
+                        <p style="color: var(--text-secondary); font-size: 14px; margin-top: 4px;">
+                            AI-optimized based on mutual interests and conversation style
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <button class="btn btn-primary mt-3" style="width: 100%;">
+                <i class="fas fa-chart-bar"></i> View Detailed Report
+            </button>
+        </div>
+
+        <!-- Screen 5: Video Call Interface -->
+        <div class="screen" id="screen-video">
+            <div class="header">
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <button class="btn btn-sm btn-secondary" onclick="navigateTo('screen-discovery')">
+                        <i class="fas fa-arrow-left"></i>
+                    </button>
+                    <div>
+                        <h3>Sarah</h3>
+                        <div style="display: flex; align-items: center; gap: 8px;">
+                            <span style="color: var(--online-green); font-size: 12px;">
+                                <i class="fas fa-circle"></i> Live
+                            </span>
+                            <span style="color: var(--text-secondary); font-size: 12px;" id="call-timer">00:15:23</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="security-badge">
+                    <i class="fas fa-shield-alt"></i> HD 🔒
+                </div>
+            </div>
+
+            <div class="video-container">
+                <div class="video-main" style="background: linear-gradient(45deg, #1a237e, #311b92);"></div>
+                <div class="video-pip" style="background: linear-gradient(45deg, #4a148c, #880e4f);"></div>
+                
+                <div style="position: absolute; bottom: 20px; left: 20px; background: rgba(0,0,0,0.7); padding: 8px 16px; border-radius: 20px;">
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <i class="fas fa-signal" style="color: var(--success-green);"></i>
+                        <span>Connection: Excellent</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="video-controls">
+                <button class="video-control-btn" id="btn-mic">
+                    <i class="fas fa-microphone"></i>
+                </button>
+                <button class="video-control-btn" id="btn-camera">
+                    <i class="fas fa-video"></i>
+                </button>
+                <button class="video-control-btn active">
+                    <i class="fas fa-comment"></i>
+                </button>
+                <button class="video-control-btn">
+                    <i class="fas fa-gamepad"></i>
+                </button>
+                <button class="video-control-btn end-call">
+                    <i class="fas fa-phone-slash"></i>
+                </button>
+            </div>
+
+            <div style="display: flex; gap: 10px; margin-top: 20px;">
+                <button class="btn btn-sm btn-secondary" style="flex: 1;">
+                    <i class="fas fa-lightbulb"></i> AI Icebreaker
+                </button>
+                <button class="btn btn-sm btn-primary" style="flex: 1;">
+                    <i class="fas fa-mask"></i> AR Effects
+                </button>
+            </div>
+
+            <div class="card mt-2">
+                <h4><i class="fas fa-robot text-teal"></i> AI Conversation Assistant</h4>
+                <p style="color: var(--text-secondary); margin: 8px 0; font-size: 14px;">
+                    "Try asking about her recent photography exhibition in Berlin"
+                </p>
+                <button class="btn btn-sm btn-outline" style="width: 100%; margin-top: 8px;">
+                    <i class="fas fa-magic"></i> Suggest Topic
+                </button>
+            </div>
+        </div>
+
+        <!-- Screen 6: Premium Subscription -->
+        <div class="screen" id="screen-premium">
+            <div class="header">
+                <button class="btn btn-sm btn-secondary" onclick="navigateTo('screen-discovery')">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h2>💎 Vmeet Premium</h2>
+            </div>
+
+            <div class="plan-card recommended">
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px;">
+                    <div>
+                        <h3 style="display: flex; align-items: center; gap: 8px;">
+                            <i class="fas fa-crown" style="color: var(--premium-gold);"></i>
+                            <span class="text-gradient">VIP Tier</span>
+                        </h3>
+                        <p style="color: var(--text-secondary); font-size: 14px;">Full premium experience</p>
+                    </div>
+                    <div style="text-align: right;">
+                        <h2 class="text-gradient">$29.99<span style="font-size: 14px; color: var(--text-secondary);">/month</span></h2>
+                        <p style="color: var(--success-green); font-size: 12px; font-weight: 600;">
+                            <i class="fas fa-percentage"></i> Save 40% annually
+                        </p>
+                    </div>
+                </div>
+
+                <ul class="plan-features">
+                    <li><i class="fas fa-check-circle"></i> Unlimited AI Match requests</li>
+                    <li><i class="fas fa-check-circle"></i> HD Video Calls with AR</li>
+                    <li><i class="fas fa-check-circle"></i> Incognito Mode & Stealth</li>
+                    <li><i class="fas fa-check-circle"></i> Priority 24/7 Support</li>
+                    <li><i class="fas fa-check-circle"></i> Advanced Personality Reports</li>
+                    <li><i class="fas fa-check-circle"></i> 5 Super Likes per day</li>
+                </ul>
+
+                <button class="btn btn-primary mt-2" style="width: 100%;">
+                    <i class="fas fa-rocket"></i> Start 7-Day Free Trial
+                </button>
+            </div>
+
+            <div class="plan-card">
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px;">
+                    <div>
+                        <h3>✨ Boost Tier</h3>
+                        <p style="color: var(--text-secondary); font-size: 14px;">Enhanced matching</p>
+                    </div>
+                    <div style="text-align: right;">
+                        <h2>$14.99<span style="font-size: 14px; color: var(--text-secondary);">/month</span></h2>
+                    </div>
+                </div>
+
+                <ul class="plan-features">
+                    <li><i class="fas fa-check-circle"></i> 5 AI Matches per week</li>
+                    <li><i class="fas fa-check-circle"></i> Standard Video Calls</li>
+                    <li><i class="fas fa-check-circle"></i> Basic Profile Boost</li>
+                    <li><i class="fas fa-check-circle"></i> Read Receipts</li>
+                    <li><i class="fas fa-check-circle"></i> 2 Super Likes per week</li>
+                </ul>
+
+                <button class="btn btn-outline mt-2" style="width: 100%;">
+                    Select Plan
+                </button>
+            </div>
+
+            <div class="card">
+                <h4 class="mb-2"><i class="fas fa-award text-gold"></i> Premium Benefits</h4>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                    <div style="text-align: center; padding: 16px; background: rgba(255, 209, 102, 0.1); border-radius: var(--radius-md);">
+                        <div style="font-size: 24px; color: var(--premium-gold); margin-bottom: 8px;">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <p style="font-size: 12px;">10x More Matches</p>
+                    </div>
+                    <div style="text-align: center; padding: 16px; background: rgba(255, 61, 119, 0.1); border-radius: var(--radius-md);">
+                        <div style="font-size: 24px; color: var(--primary-pink); margin-bottom: 8px;">
+                            <i class="fas fa-lock"></i>
+                        </div>
+                        <p style="font-size: 12px;">Enhanced Privacy</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Screen 7: Security Hub -->
+        <div class="screen" id="screen-security">
+            <div class="header">
+                <button class="btn btn-sm btn-secondary" onclick="navigateTo('screen-discovery')">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h2>🛡️ Security Center</h2>
+            </div>
+
+            <div class="card">
+                <h3 class="mb-2"><i class="fas fa-shield-alt text-teal"></i> Verification Level</h3>
+                <div style="display: flex; align-items: center; justify-content: space-between; padding: 16px 0;">
+                    <div style="display: flex; align-items: center; gap: 12px;">
+                        <div style="width: 40px; height: 40px; border-radius: 50%; background: var(--success-green); display: flex; align-items: center; justify-content: center;">
+                            <i class="fas fa-check" style="color: white;"></i>
+                        </div>
+                        <div>
+                            <strong>Photo Verified</strong>
+                            <p style="color: var(--text-secondary); font-size: 12px;">Completed 2 days ago</p>
+                        </div>
+                    </div>
+                    <span style="color: var(--success-green);"><i class="fas fa-check-circle"></i></span>
+                </div>
+
+                <div style="display: flex; align-items: center; justify-content: space-between; padding: 16px 0;">
+                    <div style="display: flex; align-items: center; gap: 12px;">
+                        <div style="width: 40px; height: 40px; border-radius: 50%; background: var(--success-green); display: flex; align-items: center; justify-content: center;">
+                            <i class="fas fa-id-card" style="color: white;"></i>
+                        </div>
+                        <div>
+                            <strong>ID Verified</strong>
+                            <p style="color: var(--text-secondary); font-size: 12px;">Government ID confirmed</p>
+                        </div>
+                    </div>
+                    <span style="color: var(--success-green);"><i class="fas fa-check-circle"></i></span>
+                </div>
+
+                <div style="display: flex; align-items: center; justify-content: space-between; padding: 16px 0;">
+                    <div style="display: flex; align-items: center; gap: 12px;">
+                        <div style="width: 40px; height: 40px; border-radius: 50%; background: var(--secondary-teal); display: flex; align-items: center; justify-content: center;">
+                            <i class="fas fa-user-shield" style="color: white;"></i>
+                        </div>
+                        <div>
+                            <strong>Background Check</strong>
+                            <p style="color: var(--text-secondary); font-size: 12px;">In progress</p>
+                        </div>
+                    </div>
+                    <span style="color: var(--secondary-teal);"><i class="fas fa-spinner fa-spin"></i></span>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3 class="mb-2"><i class="fas fa-exclamation-triangle text-teal"></i> Safety Features</h3>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                    <div style="padding: 16px; background: rgba(0, 212, 170, 0.1); border-radius: var(--radius-md);">
+                        <i class="fas fa-phone-alt" style="color: var(--secondary-teal); margin-bottom: 8px;"></i>
+                        <p style="font-size: 12px; font-weight: 600;">Emergency Contact</p>
+                    </div>
+                    <div style="padding: 16px; background: rgba(0, 212, 170, 0.1); border-radius: var(--radius-md);">
+                        <i class="fas fa-map-marker-alt" style="color: var(--secondary-teal); margin-bottom: 8px;"></i>
+                        <p style="font-size: 12px; font-weight: 600;">Safe Date Check-in</p>
+                    </div>
+                    <div style="padding: 16px; background: rgba(0, 212, 170, 0.1); border-radius: var(--radius-md);">
+                        <i class="fas fa-eye-slash" style="color: var(--secondary-teal); margin-bottom: 8px;"></i>
+                        <p style="font-size: 12px; font-weight: 600;">Location Masking</p>
+                    </div>
+                    <div style="padding: 16px; background: rgba(0, 212, 170, 0.1); border-radius: var(--radius-md);">
+                        <i class="fas fa-ban" style="color: var(--secondary-teal); margin-bottom: 8px;"></i>
+                        <p style="font-size: 12px; font-weight: 600;">Screenshot Block</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3 class="mb-2"><i class="fas fa-chart-pie text-teal"></i> Privacy Dashboard</h3>
+                <div class="progress-container">
+                    <div class="progress-label">
+                        <span>Profile Visibility</span>
+                        <span>60%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 60%; background: var(--secondary-teal);"></div>
+                    </div>
+                </div>
+                <p style="color: var(--text-secondary); font-size: 14px; margin-top: 8px;">
+                    Your profile is visible to matches within 50 miles
+                </p>
+            </div>
+
+            <button class="btn btn-primary mt-3" style="width: 100%;">
+                <i class="fas fa-cog"></i> Advanced Security Settings
+            </button>
+        </div>
+
+        <!-- Bottom Navigation -->
+        <div class="nav-tabs" style="position: absolute; bottom: 0; left: 0; right: 0; border-radius: 0;">
+            <a href="#" class="nav-item" onclick="navigateTo('screen-discovery')">
+                <i class="fas fa-home"></i>
+                <span>Home</span>
+            </a>
+            <a href="#" class="nav-item" onclick="navigateTo('screen-ai-match')">
+                <i class="fas fa-robot"></i>
+                <span>AI Match</span>
+            </a>
+            <a href="#" class="nav-item" onclick="navigateTo('screen-video')">
+                <i class="fas fa-video"></i>
+                <span>Video</span>
+            </a>
+            <a href="#" class="nav-item" onclick="navigateTo('screen-premium')">
+                <i class="fas fa-crown"></i>
+                <span>Premium</span>
+            </a>
+            <a href="#" class="nav-item" onclick="navigateTo('screen-security')">
+                <i class="fas fa-user"></i>
+                <span>Profile</span>
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // Navigation function
+        function navigateTo(screenId) {
+            // Hide all screens
+            document.querySelectorAll('.screen').forEach(screen => {
+                screen.classList.remove('active');
+            });
+            
+            // Show target screen
+            document.getElementById(screenId).classList.add('active');
+            
+            // Update navigation active state
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+        }
+
+        // Video call timer
+        let callSeconds = 923; // 15:23
+        const callTimer = document.getElementById('call-timer');
+        
+        function updateCallTimer() {
+            const minutes = Math.floor(callSeconds / 60);
+            const seconds = callSeconds % 60;
+            callTimer.textContent = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+            callSeconds++;
+        }
+        
+        setInterval(updateCallTimer, 1000);
+
+        // Toggle video controls
+        document.getElementById('btn-mic').addEventListener('click', function() {
+            this.classList.toggle('active');
+            this.innerHTML = this.classList.contains('active') ? 
+                '<i class="fas fa-microphone-slash"></i>' : 
+                '<i class="fas fa-microphone"></i>';
+        });
+
+        document.getElementById('btn-camera').addEventListener('click', function() {
+            this.classList.toggle('active');
+            this.innerHTML = this.classList.contains('active') ? 
+                '<i class="fas fa-video-slash"></i>' : 
+                '<i class="fas fa-video"></i>';
+        });
+
+        // Swipe button animations
+        document.querySelectorAll('.swipe-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                this.classList.add('animate-pulse');
+                setTimeout(() => {
+                    this.classList.remove('animate-pulse');
+                }, 300);
+            });
+        });
+
+        // Plan selection
+        document.querySelectorAll('.plan-card').forEach(card => {
+            card.addEventListener('click', function() {
+                document.querySelectorAll('.plan-card').forEach(c => {
+                    c.style.borderColor = 'transparent';
+                });
+                this.style.borderColor = 'var(--primary-pink)';
+            });
+        });
+
+        // Animate elements on load
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('.card').forEach((card, index) => {
+                card.style.animationDelay = `${index * 0.1}s`;
+                card.classList.add('animate-fadein');
+            });
+        });
+
+        // Demo: Auto-navigate through screens for presentation
+        let currentScreen = 0;
+        const screens = [
+            'screen-onboarding',
+            'screen-ai-setup',
+            'screen-discovery',
+            'screen-ai-match',
+            'screen-video',
+            'screen-premium',
+            'screen-security'
+        ];
+
+        // Uncomment for auto-presentation mode
+        /*
+        setInterval(() => {
+            navigateTo(screens[currentScreen]);
+            currentScreen = (currentScreen + 1) % screens.length;
+        }, 5000);
+        */
+    </script>
+</body>
+</html>
